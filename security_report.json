@@ -1,0 +1,34 @@
+{
+  "report_title": "Secure Code Analyzer - Security Report",
+  "generated_at": "2026-04-16T22:18:26.290287",
+  "source_file": "sample_input.py",
+  "analysis": {
+    "summary": {
+      "total": 2,
+      "high": 1,
+      "medium": 1,
+      "low": 0
+    },
+    "vulnerabilities": [
+      {
+        "type": "Dangerous Function: eval()",
+        "severity": "HIGH",
+        "line": 3,
+        "column": 4,
+        "code_snippet": "eval(user_input)",
+        "description": "eval() executes arbitrary Python expressions from strings, allowing attackers to run malicious code.",
+        "recommendation": "Use ast.literal_eval() for safe parsing of data structures, or implement a whitelist-based input validator."
+      },
+      {
+        "type": "Hardcoded Secret",
+        "severity": "MEDIUM",
+        "line": 1,
+        "column": 0,
+        "code_snippet": "password = \"admin123\"",
+        "description": "Variable 'password' appears to contain a hardcoded secret value: 'admin123...'",
+        "recommendation": "Store secrets in environment variables or a secure vault (e.g., python-dotenv, AWS Secrets Manager). Never commit secrets to source control."
+      }
+    ],
+    "syntax_error": null
+  }
+}

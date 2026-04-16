@@ -1,0 +1,25 @@
+SECURE CODE ANALYZER - SECURITY REPORT
+Generated: 2026-04-16 22:18:26
+Source: sample_input.py
+============================================================
+
+SUMMARY
+  Total Issues: 2
+  High:   1
+  Medium: 1
+  Low:    0
+
+============================================================
+
+[HIGH] #1: Dangerous Function: eval()
+  Location:       Line 3
+  Code:           eval(user_input)
+  Description:    eval() executes arbitrary Python expressions from strings, allowing attackers to run malicious code.
+  Recommendation: Use ast.literal_eval() for safe parsing of data structures, or implement a whitelist-based input validator.
+
+[MEDIUM] #2: Hardcoded Secret
+  Location:       Line 1
+  Code:           password = "admin123"
+  Description:    Variable 'password' appears to contain a hardcoded secret value: 'admin123...'
+  Recommendation: Store secrets in environment variables or a secure vault (e.g., python-dotenv, AWS Secrets Manager). Never commit secrets to source control.
+
